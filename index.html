@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biodata Siswa SMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #1a1f2e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #f8f9fc;
+      width: 100%;
+      max-width: 660px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.5);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1f2e 0%, #2d3561 100%);
+      padding: 50px 48px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 48px solid rgba(255,255,255,.04);
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -70px; right: 80px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 32px solid rgba(255,255,255,.03);
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #f8f9fc;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .nama {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .kelas-sekolah {
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .06em;
+      font-weight: 300;
+    }
+
+    .kelas-sekolah span {
+      color: #7c8fff;
+    }
+
+    /* ── BODY ── */
+    .body {
+      padding: 40px 48px 48px;
+    }
+
+    .section { margin-bottom: 30px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #2d3561;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dde2f0;
+    }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field.full { grid-column: span 2; }
+
+    .field-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9aa0bb;
+    }
+
+    .field-value {
+      font-size: 14px;
+      color: #1a1f2e;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* ── HOBI LIST ── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: #2d3561;
+      background: #e8ebf8;
+      border-radius: 999px;
+      padding: 4px 14px;
+    }
+
+    /* ── CITA-CITA / MOTTO ── */
+    .quote-box {
+      border-left: 3px solid #2d3561;
+      padding: 14px 20px;
+      background: #eef0f9;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #1a1f2e;
+      line-height: 1.6;
+    }
+
+    /* ── PRESTASI ── */
+    .prestasi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prestasi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .prestasi-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7c8fff;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .prestasi-text {
+      font-size: 14px;
+      color: #1a1f2e;
+      line-height: 1.5;
+    }
+
+    /* ── EKSKUL ── */
+    .ekskul-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ekskul-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ekskul-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2d3561;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(135deg, #1a1f2e 0%, #2d3561 100%);
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-note {
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      text-transform: uppercase;
+    }
+
+    .footer-year {
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 500px) {
+      .header { padding: 36px 24px 30px; }
+      .body { padding: 28px 24px 36px; }
+      .grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .nama { font-size: 28px; }
+      .footer { padding: 14px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ══════════════════════════════════════
+       HEADER — ubah nama, kelas, sekolah
+       ══════════════════════════════════════ -->
+  <div class="header">
+    <div class="header-badge">Biodata Siswa SMA</div>
+    <div class="nama">fachri hidayatullah</div>   <!-- ubah nama di sini -->
+    <div class="kelas-sekolah">
+      <span>Kelas Xa</span> &nbsp;·&nbsp; MAN Sumbabarat   <!-- ubah kelas & sekolah di sini -->
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- ══════════════════════════════════════
+         DATA PRIBADI
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Data Pribadi</div>
+      <div class="grid">
+
+        <div class="field">
+          <div class="field-label">Nama Lengkap</div>
+          <div class="field-value">fachri hidayatullah</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Nama Panggilan</div>
+          <div class="field-value">fahri</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Tempat Lahir</div>
+          <div class="field-value">waikabubak</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Tanggal Lahir</div>
+          <div class="field-value">7-juli-2010</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Jenis Kelamin</div>
+          <div class="field-value">Laki-laki</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Agama</div>
+          <div class="field-value">Islam</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Golongan Darah</div>
+          <div class="field-value">-</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Kewarganegaraan</div>
+          <div class="field-value">Indonesia</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field full">
+          <div class="field-label">Alamat Rumah</div>
+          <div class="field-value">Jl. pasar baru, weekarau, sumba barat 87284<div>   <!-- ubah di sini -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         KONTAK
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Kontak</div>
+      <div class="grid">
+
+        <div class="field">
+          <div class="field-label">No. HP / WhatsApp</div>
+          <div class="field-value">6285137724172</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Email</div>
+          <div class="field-value">sumba7710@gmail.com
+          </div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Instagram</div>
+          <div class="field-value">@farzhdytl</div>   <!-- ubah di sini -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         DATA SEKOLAH
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Data Sekolah</div>
+      <div class="grid">
+
+        <div class="field">
+          <div class="field-label">Nama Sekolah</div>
+          <div class="field-value">MAN SUMBA BARAT</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">NISN</div>
+          <div class="field-value">0105099582</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Kelas</div>
+          <div class="field-value">Xa</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Wali Kelas</div>
+          <div class="field-value">ibu Rahmi usman</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Tahun Masuk</div>
+          <div class="field-value">2025</div>   <!-- ubah di sini -->
+        </div>
+
+        <div class="field">
+          <div class="field-label">Tahun Lulus (Rencana)</div>
+          <div class="field-value">2028</div>   <!-- ubah di sini -->
+        </div>
+        
+       <!-- ══════════════════════════════════════
+         HOBI
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Hobi</div>
+      <div class="tag-list">
+        <span class="tag">Membaca</span>       <!-- ubah / hapus / tambah tag di sini -->
+        <span class="tag">Coding</span>
+        <span class="tag">development script</span>
+        <span class="tag">bermain game</span>
+        <span class="tag">Mendengarkan Musik</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         EKSTRAKURIKULER
+         ══════════════════════════════════════ -!-- ══════════════════════════════════════
+         PRESTASI
+         ════════════════════════════════════
+    <!-- ══════════════════════════════════════
+         CITA-CITA
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Cita-Cita</div>
+      <div class="quote-box">
+        <div class="quote-text">
+          Menjadi seorang Software Engineer yang dapat berkontribusi dalam menciptakan teknologi bermanfaat bagi masyarakat luas.
+          <!-- ubah cita-cita di sini -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MOTTO HIDUP
+         ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title">Motto Hidup</div>
+      <div class="quote-box">
+        <div class="quote-text">
+          "Jangan tunda sampai besok apa yang bisa dikerjakan hari ini."
+          <!-- ubah motto di sini -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- ══════════════════════════════════════
+       FOOTER — ubah nama & tahun ajaran
+       ══════════════════════════════════════ -->
+  <div class="footer">
+    <span class="footer-note">Fachri hidayatullah</span>   <!-- ubah nama di sini -->
+    <span class="footer-year">T.A. 2025 / 2026</span>   <!-- ubah tahun ajaran di sini -->
+  </div>
+
+</div>
+</body>
+</html>
+
